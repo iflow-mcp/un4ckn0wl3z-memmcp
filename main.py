@@ -96,7 +96,7 @@ def scan(process_name: str, value: str, data_type: str = "int") -> str:
             state["addresses"] = []
             result = f"Successfully attached to {process_name}."
         except pymem.exception.ProcessNotFound:
-            return f"Process {process_name} not found. Ensure it’s running."
+            return f"Process {process_name} not found. Ensure it's running."
         except Exception as e:
             return f"Error attaching to {process_name}: {str(e)}"
     else:
@@ -262,8 +262,12 @@ def get_addresses(count: int) -> str:
     formatted_addresses = [f"0x{addr:X}" for addr in addresses]
     return f"Returning {return_count} of {available_count} addresses:\n" + "\n".join(formatted_addresses)
 
-# Run the server
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server."""
     mcp.run()
     # for sse (endpoint: http://127.0.0.1:8000/sse)
-    # mcp.run(transport="sse") 
+    # mcp.run(transport="sse")
+
+# Run the server
+if __name__ == "__main__":
+    main()
